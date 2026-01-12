@@ -1,0 +1,329 @@
+import React, { useState } from ‘react’;
+import { BookOpen, Smartphone, Cpu, Camera, Battery, Wifi } from ‘lucide-react’;
+
+const PhoneLearningApp = () => {
+const [selectedTopic, setSelectedTopic] = useState(null);
+const [view, setView] = useState(‘topics’);
+
+const topics = [
+{
+id: ‘basics’,
+title: ‘Phone Basics’,
+icon: Smartphone,
+color: ‘bg-blue-500’,
+content: {
+description: ‘Learn the fundamental parts of a smartphone and how they work together.’,
+points: [
+‘Screen (Display): Shows all your apps, photos, and information’,
+‘Home Button/Gesture Area: Takes you back to the main screen’,
+‘Volume Buttons: Control how loud your phone is’,
+‘Power Button: Turns your phone on/off or locks the screen’,
+‘Speakers: Play sounds, music, and call audio’,
+‘Microphone: Picks up your voice during calls’,
+‘Charging Port: Where you plug in the charger’
+]
+}
+},
+{
+id: ‘processor’,
+title: ‘Processor (CPU)’,
+icon: Cpu,
+color: ‘bg-purple-500’,
+content: {
+description: ‘The brain of your phone that makes everything work.’,
+points: [
+‘Processes all the tasks and calculations your phone needs’,
+‘Measured in GHz (gigahertz) - higher is generally faster’,
+‘Multiple cores allow the phone to do many things at once’,
+‘Examples: Apple A-series, Qualcomm Snapdragon, Samsung Exynos’,
+‘A faster processor means smoother apps and better gaming’
+]
+}
+},
+{
+id: ‘camera’,
+title: ‘Camera System’,
+icon: Camera,
+color: ‘bg-green-500’,
+content: {
+description: ‘How your phone captures photos and videos.’,
+points: [
+‘Megapixels (MP): How much detail the camera can capture’,
+‘Lens: Focuses light to create clear images’,
+‘Sensor: Converts light into digital information’,
+‘Multiple cameras: Wide, ultra-wide, telephoto for different shots’,
+‘Night mode: Takes better photos in low light’,
+‘Portrait mode: Blurs the background for professional-looking photos’
+]
+}
+},
+{
+id: ‘battery’,
+title: ‘Battery & Charging’,
+icon: Battery,
+color: ‘bg-yellow-500’,
+content: {
+description: ‘What powers your phone and keeps it running.’,
+points: [
+‘Measured in mAh (milliampere-hours) - higher means longer battery life’,
+‘Lithium-ion batteries are rechargeable and used in most phones’,
+‘Fast charging: Charges your battery quickly (30-100% in 30-60 min)’,
+‘Wireless charging: Charge without plugging in a cable’,
+‘Battery health decreases over time with use’,
+‘Tips: Lower brightness, close unused apps to save battery’
+]
+}
+},
+{
+id: ‘connectivity’,
+title: ‘Connectivity’,
+icon: Wifi,
+color: ‘bg-red-500’,
+content: {
+description: ‘How your phone connects to the internet and other devices.’,
+points: [
+‘Wi-Fi: Connects to internet through wireless routers at home/work’,
+‘Cellular (4G/5G): Mobile internet from your carrier’,
+‘Bluetooth: Connects to headphones, speakers, and other devices’,
+‘NFC: Used for contactless payments (Apple Pay, Google Pay)’,
+‘GPS: Shows your location on maps and helps with navigation’,
+‘5G is faster than 4G but uses more battery’
+]
+}
+},
+{
+id: ‘storage’,
+title: ‘Storage & Memory’,
+icon: BookOpen,
+color: ‘bg-indigo-500’,
+content: {
+description: ‘Where your phone keeps apps, photos, and files.’,
+points: [
+‘Storage (ROM): Permanent space for apps, photos, videos, music’,
+‘Common sizes: 64GB, 128GB, 256GB, 512GB, 1TB’,
+‘RAM: Temporary memory that helps apps run smoothly’,
+‘More RAM = better multitasking and app performance’,
+‘Cloud storage: Keep files on the internet (iCloud, Google Drive)’,
+‘You cannot usually add more storage after buying the phone’
+]
+}
+}
+];
+
+const phonesByBrand = {
+‘Apple’: [
+{ name: ‘iPhone 16 Pro Max’, year: 2024, price: ‘$1,199’, screen: ‘6.9” OLED’, processor: ‘A18 Pro’, ram: ‘8GB’, storage: ‘256GB/512GB/1TB’, camera: ‘48MP Main’, battery: ‘4,685 mAh’, color: ‘bg-gradient-to-br from-gray-900 to-gray-700’, features: [‘5G’, ‘Face ID’, ‘MagSafe’, ‘Titanium’] },
+{ name: ‘iPhone 16 Pro’, year: 2024, price: ‘$999’, screen: ‘6.3” OLED’, processor: ‘A18 Pro’, ram: ‘8GB’, storage: ‘128GB-1TB’, camera: ‘48MP Main’, battery: ‘3,582 mAh’, color: ‘bg-gradient-to-br from-gray-800 to-gray-600’, features: [‘5G’, ‘Face ID’, ‘MagSafe’] },
+{ name: ‘iPhone 16’, year: 2024, price: ‘$799’, screen: ‘6.1” OLED’, processor: ‘A18’, ram: ‘8GB’, storage: ‘128GB-512GB’, camera: ‘48MP Main’, battery: ‘3,561 mAh’, color: ‘bg-gradient-to-br from-gray-700 to-gray-500’, features: [‘5G’, ‘Dynamic Island’] },
+{ name: ‘iPhone 15’, year: 2023, price: ‘$699’, screen: ‘6.1” OLED’, processor: ‘A16 Bionic’, ram: ‘6GB’, storage: ‘128GB-512GB’, camera: ‘48MP Main’, battery: ‘3,349 mAh’, color: ‘bg-gradient-to-br from-gray-600 to-gray-400’, features: [‘5G’, ‘USB-C’] },
+{ name: ‘iPhone SE’, year: 2022, price: ‘$429’, screen: ‘4.7” LCD’, processor: ‘A15 Bionic’, ram: ‘4GB’, storage: ‘64GB-256GB’, camera: ‘12MP’, battery: ‘2,018 mAh’, color: ‘bg-gradient-to-br from-gray-500 to-gray-300’, features: [‘5G’, ‘Touch ID’, ‘Compact’] }
+],
+‘Samsung’: [
+{ name: ‘Galaxy S24 Ultra’, year: 2024, price: ‘$1,199’, screen: ‘6.8” AMOLED’, processor: ‘Snapdragon 8 Gen 3’, ram: ‘12GB’, storage: ‘256GB-1TB’, camera: ‘200MP Main’, battery: ‘5,000 mAh’, color: ‘bg-gradient-to-br from-blue-900 to-purple-900’, features: [‘5G’, ‘S Pen’, ‘100x Zoom’] },
+{ name: ‘Galaxy S24+’, year: 2024, price: ‘$999’, screen: ‘6.7” AMOLED’, processor: ‘Snapdragon 8 Gen 3’, ram: ‘12GB’, storage: ‘256GB-512GB’, camera: ‘50MP Main’, battery: ‘4,900 mAh’, color: ‘bg-gradient-to-br from-blue-800 to-purple-800’, features: [‘5G’, ‘AI Features’] },
+{ name: ‘Galaxy S24’, year: 2024, price: ‘$799’, screen: ‘6.2” AMOLED’, processor: ‘Snapdragon 8 Gen 3’, ram: ‘8GB’, storage: ‘128GB-256GB’, camera: ‘50MP Main’, battery: ‘4,000 mAh’, color: ‘bg-gradient-to-br from-blue-700 to-purple-700’, features: [‘5G’, ‘Compact’] },
+{ name: ‘Galaxy A54’, year: 2023, price: ‘$449’, screen: ‘6.4” AMOLED’, processor: ‘Exynos 1380’, ram: ‘8GB’, storage: ‘128GB-256GB’, camera: ‘50MP Main’, battery: ‘5,000 mAh’, color: ‘bg-gradient-to-br from-blue-600 to-purple-600’, features: [‘5G’, ‘IP67’] },
+{ name: ‘Galaxy Z Fold 6’, year: 2024, price: ‘$1,899’, screen: ‘7.6” Foldable’, processor: ‘Snapdragon 8 Gen 3’, ram: ‘12GB’, storage: ‘256GB-1TB’, camera: ‘50MP Main’, battery: ‘4,400 mAh’, color: ‘bg-gradient-to-br from-blue-950 to-purple-950’, features: [‘Foldable’, ‘S Pen’] },
+{ name: ‘Galaxy Z Flip 6’, year: 2024, price: ‘$1,099’, screen: ‘6.7” Foldable’, processor: ‘Snapdragon 8 Gen 3’, ram: ‘8GB’, storage: ‘256GB-512GB’, camera: ‘50MP Main’, battery: ‘4,000 mAh’, color: ‘bg-gradient-to-br from-blue-800 to-pink-700’, features: [‘Foldable’, ‘Compact’] }
+],
+‘Google’: [
+{ name: ‘Pixel 9 Pro XL’, year: 2024, price: ‘$1,099’, screen: ‘6.8” OLED’, processor: ‘Tensor G4’, ram: ‘16GB’, storage: ‘128GB-1TB’, camera: ‘50MP Main’, battery: ‘5,060 mAh’, color: ‘bg-gradient-to-br from-green-800 to-teal-700’, features: [‘5G’, ‘AI Camera’] },
+{ name: ‘Pixel 9 Pro’, year: 2024, price: ‘$999’, screen: ‘6.3” OLED’, processor: ‘Tensor G4’, ram: ‘16GB’, storage: ‘128GB-512GB’, camera: ‘50MP Main’, battery: ‘4,700 mAh’, color: ‘bg-gradient-to-br from-green-700 to-teal-600’, features: [‘5G’, ‘Night Sight’] },
+{ name: ‘Pixel 9’, year: 2024, price: ‘$799’, screen: ‘6.3” OLED’, processor: ‘Tensor G4’, ram: ‘12GB’, storage: ‘128GB-256GB’, camera: ‘50MP Main’, battery: ‘4,700 mAh’, color: ‘bg-gradient-to-br from-green-600 to-teal-500’, features: [‘5G’, ‘Pure Android’] },
+{ name: ‘Pixel 8a’, year: 2024, price: ‘$499’, screen: ‘6.1” OLED’, processor: ‘Tensor G3’, ram: ‘8GB’, storage: ‘128GB-256GB’, camera: ‘64MP Main’, battery: ‘4,492 mAh’, color: ‘bg-gradient-to-br from-green-500 to-teal-400’, features: [‘5G’, ‘Budget’] }
+],
+‘OnePlus’: [
+{ name: ‘OnePlus 12’, year: 2024, price: ‘$799’, screen: ‘6.82” AMOLED’, processor: ‘Snapdragon 8 Gen 3’, ram: ‘12GB-16GB’, storage: ‘256GB-512GB’, camera: ‘50MP Main’, battery: ‘5,400 mAh’, color: ‘bg-gradient-to-br from-red-800 to-black’, features: [‘5G’, ‘100W Charge’] },
+{ name: ‘OnePlus 12R’, year: 2024, price: ‘$599’, screen: ‘6.78” AMOLED’, processor: ‘Snapdragon 8 Gen 2’, ram: ‘8GB-16GB’, storage: ‘128GB-256GB’, camera: ‘50MP Main’, battery: ‘5,500 mAh’, color: ‘bg-gradient-to-br from-red-700 to-gray-900’, features: [‘5G’, ‘Value’] },
+{ name: ‘OnePlus Open’, year: 2023, price: ‘$1,699’, screen: ‘7.82” Foldable’, processor: ‘Snapdragon 8 Gen 2’, ram: ‘16GB’, storage: ‘512GB’, camera: ‘48MP Main’, battery: ‘4,805 mAh’, color: ‘bg-gradient-to-br from-red-900 to-orange-900’, features: [‘Foldable’] }
+],
+‘Xiaomi’: [
+{ name: ‘Xiaomi 14 Ultra’, year: 2024, price: ‘$1,299’, screen: ‘6.73” AMOLED’, processor: ‘Snapdragon 8 Gen 3’, ram: ‘16GB’, storage: ‘512GB-1TB’, camera: ‘50MP Main’, battery: ‘5,000 mAh’, color: ‘bg-gradient-to-br from-orange-800 to-red-800’, features: [‘5G’, ‘Leica’] },
+{ name: ‘Xiaomi 14’, year: 2024, price: ‘$899’, screen: ‘6.36” AMOLED’, processor: ‘Snapdragon 8 Gen 3’, ram: ‘12GB’, storage: ‘256GB-512GB’, camera: ‘50MP Main’, battery: ‘4,610 mAh’, color: ‘bg-gradient-to-br from-orange-700 to-red-700’, features: [‘5G’, ‘90W Charge’] },
+{ name: ‘Redmi Note 13 Pro’, year: 2024, price: ‘$329’, screen: ‘6.67” AMOLED’, processor: ‘Snapdragon 7s Gen 2’, ram: ‘8GB-12GB’, storage: ‘128GB-512GB’, camera: ‘200MP Main’, battery: ‘5,100 mAh’, color: ‘bg-gradient-to-br from-orange-600 to-red-600’, features: [‘5G’, ‘Budget’] }
+],
+‘Motorola’: [
+{ name: ‘Edge 50 Ultra’, year: 2024, price: ‘$999’, screen: ‘6.7” OLED’, processor: ‘Snapdragon 8s Gen 3’, ram: ‘12GB-16GB’, storage: ‘512GB-1TB’, camera: ‘50MP Main’, battery: ‘4,500 mAh’, color: ‘bg-gradient-to-br from-cyan-800 to-blue-900’, features: [‘5G’, ‘125W Charge’] },
+{ name: ‘Moto G Power’, year: 2024, price: ‘$299’, screen: ‘6.7” LCD’, processor: ‘Dimensity 7020’, ram: ‘8GB’, storage: ‘128GB-256GB’, camera: ‘50MP Main’, battery: ‘5,000 mAh’, color: ‘bg-gradient-to-br from-cyan-700 to-blue-800’, features: [‘Long Battery’] },
+{ name: ‘Razr+ 2024’, year: 2024, price: ‘$999’, screen: ‘6.9” Foldable’, processor: ‘Snapdragon 8s Gen 3’, ram: ‘8GB’, storage: ‘256GB’, camera: ‘50MP Main’, battery: ‘4,000 mAh’, color: ‘bg-gradient-to-br from-cyan-900 to-pink-800’, features: [‘Foldable’] }
+],
+‘Oppo’: [
+{ name: ‘Find X7 Ultra’, year: 2024, price: ‘$1,199’, screen: ‘6.82” AMOLED’, processor: ‘Snapdragon 8 Gen 3’, ram: ‘16GB’, storage: ‘512GB’, camera: ‘50MP Main’, battery: ‘5,000 mAh’, color: ‘bg-gradient-to-br from-emerald-800 to-green-900’, features: [‘5G’, ‘Hasselblad’] },
+{ name: ‘Reno 12 Pro’, year: 2024, price: ‘$599’, screen: ‘6.7” AMOLED’, processor: ‘Dimensity 7300’, ram: ‘12GB’, storage: ‘256GB-512GB’, camera: ‘50MP Main’, battery: ‘5,000 mAh’, color: ‘bg-gradient-to-br from-emerald-700 to-green-800’, features: [‘5G’, ‘80W Charge’] }
+],
+‘Vivo’: [
+{ name: ‘X100 Pro’, year: 2024, price: ‘$999’, screen: ‘6.78” AMOLED’, processor: ‘Dimensity 9300’, ram: ‘16GB’, storage: ‘512GB-1TB’, camera: ‘50MP Main’, battery: ‘5,400 mAh’, color: ‘bg-gradient-to-br from-indigo-800 to-blue-900’, features: [‘5G’, ‘Zeiss’] },
+{ name: ‘V30 Pro’, year: 2024, price: ‘$549’, screen: ‘6.78” AMOLED’, processor: ‘Dimensity 8200’, ram: ‘12GB’, storage: ‘256GB-512GB’, camera: ‘50MP Main’, battery: ‘5,000 mAh’, color: ‘bg-gradient-to-br from-indigo-700 to-blue-800’, features: [‘5G’, ‘Selfie’] }
+],
+‘Realme’: [
+{ name: ‘GT 6’, year: 2024, price: ‘$699’, screen: ‘6.78” AMOLED’, processor: ‘Snapdragon 8s Gen 3’, ram: ‘12GB-16GB’, storage: ‘256GB-512GB’, camera: ‘50MP Main’, battery: ‘5,500 mAh’, color: ‘bg-gradient-to-br from-yellow-700 to-orange-800’, features: [‘5G’, ‘120W’] },
+{ name: ‘12 Pro+’, year: 2024, price: ‘$399’, screen: ‘6.7” AMOLED’, processor: ‘Snapdragon 7s Gen 2’, ram: ‘8GB-12GB’, storage: ‘128GB-256GB’, camera: ‘50MP Main’, battery: ‘5,000 mAh’, color: ‘bg-gradient-to-br from-yellow-600 to-orange-700’, features: [‘5G’, ‘67W’] }
+],
+‘Nothing’: [
+{ name: ‘Phone (2)’, year: 2023, price: ‘$699’, screen: ‘6.7” OLED’, processor: ‘Snapdragon 8+ Gen 1’, ram: ‘12GB’, storage: ‘256GB-512GB’, camera: ‘50MP Main’, battery: ‘4,700 mAh’, color: ‘bg-gradient-to-br from-slate-800 to-gray-900’, features: [‘Glyph Interface’] },
+{ name: ‘Phone (2a)’, year: 2024, price: ‘$349’, screen: ‘6.7” AMOLED’, processor: ‘Dimensity 7200 Pro’, ram: ‘8GB-12GB’, storage: ‘128GB-256GB’, camera: ‘50MP Main’, battery: ‘5,000 mAh’, color: ‘bg-gradient-to-br from-slate-700 to-gray-800’, features: [‘Budget’] }
+],
+‘Sony’: [
+{ name: ‘Xperia 1 VI’, year: 2024, price: ‘$1,399’, screen: ‘6.5” OLED’, processor: ‘Snapdragon 8 Gen 3’, ram: ‘12GB’, storage: ‘256GB-512GB’, camera: ‘48MP Main’, battery: ‘5,000 mAh’, color: ‘bg-gradient-to-br from-purple-900 to-indigo-950’, features: [‘Zeiss’, ‘4K’] }
+],
+‘Asus’: [
+{ name: ‘ROG Phone 8 Pro’, year: 2024, price: ‘$1,199’, screen: ‘6.78” AMOLED’, processor: ‘Snapdragon 8 Gen 3’, ram: ‘16GB-24GB’, storage: ‘512GB-1TB’, camera: ‘50MP Main’, battery: ‘5,500 mAh’, color: ‘bg-gradient-to-br from-red-950 to-black’, features: [‘Gaming’, ‘165Hz’] }
+],
+‘Honor’: [
+{ name: ‘Magic 6 Pro’, year: 2024, price: ‘$1,099’, screen: ‘6.8” OLED’, processor: ‘Snapdragon 8 Gen 3’, ram: ‘12GB-16GB’, storage: ‘512GB-1TB’, camera: ‘50MP Main’, battery: ‘5,600 mAh’, color: ‘bg-gradient-to-br from-teal-800 to-cyan-900’, features: [‘5G’, ‘AI’] }
+]
+};
+
+const brandColors = {
+‘Apple’: ‘from-gray-800 to-slate-700’,
+‘Samsung’: ‘from-blue-900 to-indigo-900’,
+‘Google’: ‘from-green-800 to-emerald-800’,
+‘OnePlus’: ‘from-red-800 to-rose-800’,
+‘Xiaomi’: ‘from-orange-800 to-red-800’,
+‘Motorola’: ‘from-cyan-800 to-blue-900’,
+‘Oppo’: ‘from-emerald-800 to-green-900’,
+‘Vivo’: ‘from-indigo-800 to-blue-900’,
+‘Realme’: ‘from-yellow-700 to-orange-800’,
+‘Nothing’: ‘from-slate-800 to-gray-900’,
+‘Sony’: ‘from-purple-900 to-indigo-950’,
+‘Asus’: ‘from-red-950 to-black’,
+‘Honor’: ‘from-teal-800 to-cyan-900’
+};
+
+return (
+<div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 p-6">
+<div className="max-w-6xl mx-auto">
+<header className="text-center mb-8">
+<h1 className="text-5xl font-bold text-white mb-3">📱 Learn About Phones</h1>
+<p className="text-xl text-purple-200">Discover how smartphones work!</p>
+
+```
+      <div className="flex gap-4 justify-center mt-6">
+        <button
+          onClick={() => { setView('topics'); setSelectedTopic(null); }}
+          className={`px-6 py-3 rounded-lg font-bold ${view === 'topics' ? 'bg-white text-purple-900' : 'bg-purple-800 text-white'}`}
+        >
+          📚 Learn Topics
+        </button>
+        <button
+          onClick={() => { setView('models'); setSelectedTopic(null); }}
+          className={`px-6 py-3 rounded-lg font-bold ${view === 'models' ? 'bg-white text-purple-900' : 'bg-purple-800 text-white'}`}
+        >
+          📱 Phone Models
+        </button>
+      </div>
+    </header>
+
+    {view === 'topics' && !selectedTopic && (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {topics.map((topic) => {
+          const Icon = topic.icon;
+          return (
+            <button key={topic.id} onClick={() => setSelectedTopic(topic)} className={`${topic.color} p-6 rounded-2xl shadow-2xl text-white text-left`}>
+              <Icon className="w-12 h-12 mb-4" />
+              <h2 className="text-2xl font-bold">{topic.title}</h2>
+              <p className="mt-2">Click to learn more</p>
+            </button>
+          );
+        })}
+      </div>
+    )}
+
+    {view === 'topics' && selectedTopic && (
+      <div className="bg-white rounded-2xl shadow-2xl p-8">
+        <button onClick={() => setSelectedTopic(null)} className="mb-6 px-6 py-2 bg-gray-800 text-white rounded-lg">
+          ← Back
+        </button>
+        
+        <div className="flex items-center gap-4 mb-6">
+          {React.createElement(selectedTopic.icon, { className: `w-16 h-16 ${selectedTopic.color.replace('bg-', 'text-')}` })}
+          <h2 className="text-4xl font-bold text-gray-800">{selectedTopic.title}</h2>
+        </div>
+
+        <p className="text-xl text-gray-700 mb-6">{selectedTopic.content.description}</p>
+
+        <div className="space-y-4">
+          {selectedTopic.content.points.map((point, i) => (
+            <div key={i} className="flex gap-3 items-start">
+              <div className={`w-8 h-8 rounded-full ${selectedTopic.color} flex items-center justify-center text-white font-bold`}>{i + 1}</div>
+              <p className="text-lg text-gray-700 pt-1">{point}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {view === 'models' && (
+      <div className="space-y-8">
+        <div className="text-center mb-8">
+          <h2 className="text-3xl font-bold text-white mb-2">Phone Models by Brand</h2>
+          <p className="text-purple-200">39 models from 13 brands</p>
+        </div>
+        
+        {Object.entries(phonesByBrand).map(([brand, phones]) => (
+          <div key={brand} className="space-y-4">
+            <div className={`bg-gradient-to-r ${brandColors[brand]} rounded-xl p-4 shadow-lg`}>
+              <h3 className="text-3xl font-bold text-white flex items-center gap-3">
+                <Smartphone className="w-10 h-10" />
+                {brand} ({phones.length} models)
+              </h3>
+            </div>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {phones.map((phone, i) => (
+                <div key={i} className={`${phone.color} rounded-2xl shadow-2xl p-6 text-white`}>
+                  <div className="flex justify-between mb-4">
+                    <div>
+                      <h4 className="text-2xl font-bold">{phone.name}</h4>
+                      <p className="text-lg opacity-90">{phone.year}</p>
+                    </div>
+                    <p className="text-2xl font-bold">{phone.price}</p>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3 mb-4">
+                    <div className="bg-white/10 rounded-lg p-3">
+                      <p className="text-xs opacity-75">Screen</p>
+                      <p className="font-bold text-sm">{phone.screen}</p>
+                    </div>
+                    <div className="bg-white/10 rounded-lg p-3">
+                      <p className="text-xs opacity-75">Processor</p>
+                      <p className="font-bold text-sm">{phone.processor}</p>
+                    </div>
+                    <div className="bg-white/10 rounded-lg p-3">
+                      <p className="text-xs opacity-75">RAM</p>
+                      <p className="font-bold text-sm">{phone.ram}</p>
+                    </div>
+                    <div className="bg-white/10 rounded-lg p-3">
+                      <p className="text-xs opacity-75">Storage</p>
+                      <p className="font-bold text-sm">{phone.storage}</p>
+                    </div>
+                    <div className="bg-white/10 rounded-lg p-3 col-span-2">
+                      <p className="text-xs opacity-75">Camera</p>
+                      <p className="font-bold text-sm">{phone.camera}</p>
+                    </div>
+                    <div className="bg-white/10 rounded-lg p-3 col-span-2">
+                      <p className="text-xs opacity-75">Battery</p>
+                      <p className="font-bold text-sm">{phone.battery}</p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {phone.features.map((f, j) => (
+                      <span key={j} className="bg-white/20 px-3 py-1 rounded-full text-xs font-medium">{f}</span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    )}
+  </div>
+</div>
+```
+
+);
+};
+
+export default PhoneLearningApp;
